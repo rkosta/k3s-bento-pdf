@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bentopdf
+  labels:
+    name: bentopdf
+    app.kubernetes.io/name: bentopdf
+    app.kubernetes.io/part-of: bentopdf

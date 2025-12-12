@@ -1,0 +1,35 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: bentopdf
+  namespace: bentopdf
+  labels:
+    app.kubernetes.io/name: bentopdf
+    app.kubernetes.io/instance: bentopdf
+    app.kubernetes.io/version: "latest"
+    app.kubernetes.io/component: web-application
+    app.kubernetes.io/part-of: bentopdf
+    app.kubernetes.io/managed-by: kubectl
+  annotations:
+    # Uncomment the following for HTTPS with cert-manager
+    # cert-manager.io/cluster-issuer: letsencrypt-prod
+    # traefik.ingress.kubernetes.io/redirect-entry-point: https
+    # traefik.ingress.kubernetes.io/redirect-permanent: "true"
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: bentopdf.teamnub.lan
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: bentopdf
+            port:
+              number: 80
+  # Uncomment the following for TLS/HTTPS
+  # tls:
+  # - hosts:
+  #   - bentopdf.teamnub.lan
+  #   secretName: bentopdf-tls
